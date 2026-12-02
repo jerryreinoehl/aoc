@@ -1,7 +1,6 @@
 let read_file filename =
   In_channel.with_open_text filename In_channel.input_lines
 
-
 let tbl = Hashtbl.create 256
 
 let add_id tbl id =
@@ -11,7 +10,6 @@ let add_id tbl id =
 
 let count ids =
   List.iter (fun id -> add_id tbl id) ids
-
 
 let () =
   let ids = read_file "input" in
