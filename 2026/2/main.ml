@@ -17,7 +17,7 @@ let distance waypoints =
   String.fold_left (fun acc c ->
     let waypoint_val = waypoint_to_int c in
     let dist = waypoint_val - !prev in
-    let () = prev := waypoint_val in
+    prev := waypoint_val;
     if dist < 1 then
       acc + dist + waypoint_count
     else
