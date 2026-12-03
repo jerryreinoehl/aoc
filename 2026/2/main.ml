@@ -10,17 +10,6 @@ let waypoint_to_int = function
   | 'v' -> 5
   | _ -> 0
 
-let waypoint_to_int_test c =
-  Printf.printf ":: %c\n" c;
-  match c with
-  | 'r' -> 0
-  | 'o' -> 1
-  | 'y' -> 2
-  | 'g' -> 3
-  | 'b' -> 4
-  | 'v' -> 5
-  | _ -> 0
-
 let waypoint_count = 6
 
 let distance waypoints =
