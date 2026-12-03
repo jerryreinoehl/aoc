@@ -37,11 +37,11 @@ let add_one tbl k =
   | None -> Hashtbl.add tbl k 1
 
 let print_hashtbl tbl =
-  Hashtbl.iter (fun k v -> Printf.printf "%c -> %d\n" k v) tbl
+  Hashtbl.iter (Printf.printf "%c -> %d\n") tbl
 
 let count waypoints =
   let tbl = Hashtbl.create 256 in
-  String.iter (fun c -> add_one tbl c) waypoints;
+  String.iter (add_one tbl) waypoints;
   tbl
 
 let hashtbl_to_list tbl =
@@ -49,14 +49,14 @@ let hashtbl_to_list tbl =
 
 let list_sort_normalized waypoint_start l =
   let start_val = waypoint_to_int waypoint_start in
-  let normalize waypoint = ((waypoint_to_int waypoint) - start_val - 1) mod waypoint_count in
+  let normalize waypoint = waypoint_to_int waypoint - start_val - 1 mod waypoint_count in
   List.sort (fun (k, _) (k', _) -> Int.compare (normalize k') (normalize k)) l
 
 let print_list l =
   List.iter (fun (k, v) -> Printf.printf "%c -> %d\n" k v) l
 
 let () =
-  let waypoints = String.trim (read_string "input") in
+  let waypoints = String.trim @@ read_string "input" in
 
   (* Part 1 *)
   let dist = distance waypoints in
