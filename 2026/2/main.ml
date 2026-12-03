@@ -26,5 +26,5 @@ let distance waypoints =
 
 let () =
   let waypoints = String.trim (read_string "input") in
-  let sum = distance waypoints in
-  Printf.printf "%d\n" sum
+  let dist = distance waypoints in
+  Printf.printf "%d\n" dist
