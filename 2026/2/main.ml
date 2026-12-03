@@ -63,7 +63,6 @@ let () =
   Printf.printf "%d\n" dist;
 
   (* Part 2 *)
-  let start = waypoints.[0] in
   let counts = count waypoints in
   let list = hashtbl_to_list counts in
   let sorted = list_sort_normalized 'r' list in
