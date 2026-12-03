@@ -8,7 +8,7 @@ let waypoint_to_int = function
   | 'g' -> 3
   | 'b' -> 4
   | 'v' -> 5
-  | _ -> 0
+  | _ -> assert false
 
 let waypoint_count = 6
 
