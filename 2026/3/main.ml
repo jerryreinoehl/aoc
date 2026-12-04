@@ -20,7 +20,7 @@ end = struct
   let cell_to_char = function Tree -> '#' | Ground -> '.'
   let cell_of_char = function '#' -> Tree | '.' -> Ground | _ -> assert false
 
-  let create rows cols = Array.init rows (fun _ -> Bytes.init cols (fun _ -> cell_to_char Ground))
+  let create rows cols = Array.init rows @@ fun _ -> Bytes.init cols @@ fun _ -> cell_to_char Ground
 
   let rows t = Array.length t
   let cols t = Bytes.length t.(0)
