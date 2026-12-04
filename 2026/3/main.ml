@@ -56,14 +56,18 @@ end = struct
   let cell_tree_count t row col =
     let count = ref 0 in
     let span = Int.min row col in
+    let mcol = cols t - 1 in
     for i = 1 to span do
       if (get t row col = Tree) then
-      let is_tree = List.for_all (fun (r, c) -> get t r c = Tree) [
-        (row - i), col;
-        row, (col - i);
-        (row - i), (col - i);
-      ] in
-      if is_tree then incr count
+        let max_rot = Int.min (mcol - col) (row - i) in
+        for rot = 0 to max_rot do
+          let is_tree = List.for_all (fun (r, c) -> get t r c = Tree) [
+            (row - i), (col + rot);
+            (row - rot), (col - i);
+            (row - i - rot), (col - i + rot);
+          ] in
+          if is_tree then incr count
+        done
     done;
     !count
 
