@@ -14,6 +14,8 @@ module Grid : sig
 
   val print : t -> unit
   val of_string : string -> t
+
+  val count_trees : t -> int
 end = struct
   type t = bytes array
   type cell = Tree | Ground
@@ -47,15 +49,41 @@ end = struct
     let i = ref 0 in
     lines |> List.iter (fun l ->
       grid.(!i) <- Bytes.of_string l;
-      i := !i + 1;
+      incr i;
     );
     grid
+
+  let cell_tree_count t row col =
+    let count = ref 0 in
+    let span = Int.min row col in
+    for i = 1 to span do
+      let is_tree = List.for_all (fun (r, c) -> get t r c = Tree) [
+        row, col;
+        (row - i), col;
+        row, (col - i);
+        (row - i), (col - i);
+      ] in
+      if is_tree then incr count
+    done;
+    !count
+
+  let count_trees t =
+    let count = ref 0 in
+    for row = 1 to rows t - 1 do
+      for col = 1 to cols t - 1 do
+        count := !count + cell_tree_count t row col
+      done
+    done;
+    !count
 end
 
 let read_string filename =
   In_channel.with_open_text filename In_channel.input_all
 
 let () =
-  let g = Grid.of_string @@ read_string "testinput" in
+  let g = Grid.of_string @@ read_string "input" in
+  (*
   Grid.print g;
-  Printf.printf "%d x %d\n" (Grid.rows g) (Grid.cols g)
+  Printf.printf "%d x %d\n" (Grid.rows g) (Grid.cols g);
+  *)
+  Printf.printf "%d\n" (Grid.count_trees g);;
