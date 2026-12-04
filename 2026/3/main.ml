@@ -57,8 +57,8 @@ end = struct
     let count = ref 0 in
     let span = Int.min row col in
     for i = 1 to span do
+      if (get t row col = Tree) then
       let is_tree = List.for_all (fun (r, c) -> get t r c = Tree) [
-        row, col;
         (row - i), col;
         row, (col - i);
         (row - i), (col - i);
