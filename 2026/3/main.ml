@@ -13,6 +13,7 @@ module Grid : sig
   val get : t -> int -> int -> cell
 
   val print : t -> unit
+  val of_string : string -> t
 end = struct
   type t = bytes array
   type cell = Tree | Ground
@@ -34,4 +35,27 @@ end = struct
       Printf.printf "\n";
     in
     Array.iter print_row t
+
+  let of_string s =
+    let lines = String.split_all ~sep:"\n" s
+      |> List.map String.trim
+      |> List.filter (Fun.negate String.is_empty)
+    in
+    let rows = List.length lines in
+    let cols = String.length @@ List.hd lines in
+    let grid = create rows cols in
+    let i = ref 0 in
+    lines |> List.iter (fun l ->
+      grid.(!i) <- Bytes.of_string l;
+      i := !i + 1;
+    );
+    grid
 end
+
+let read_string filename =
+  In_channel.with_open_text filename In_channel.input_all
+
+let () =
+  let g = Grid.of_string @@ read_string "testinput" in
+  Grid.print g;
+  Printf.printf "%d x %d\n" (Grid.rows g) (Grid.cols g)
