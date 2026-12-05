@@ -41,7 +41,7 @@ let () =
 
   (* Part 2 *)
   lines
-  |> List.fold_left (fun acc s -> acc ^ s) ""
+  |> String.concat ""
   |> Barcode.smallest_prefix
   |> String.length
   |> Printf.printf "%d\n";
