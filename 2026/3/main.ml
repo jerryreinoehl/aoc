@@ -86,8 +86,6 @@ let read_string filename =
 
 let () =
   let g = Grid.of_string @@ read_string "input" in
-  (*
   Grid.print g;
   Printf.printf "%d x %d\n" (Grid.rows g) (Grid.cols g);
-  *)
   Printf.printf "%d\n" (Grid.count_trees g);;
