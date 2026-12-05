@@ -31,7 +31,15 @@ let read_lines filename =
   In_channel.with_open_text filename In_channel.input_lines
 
 let () =
+  (* Part 1 *)
   read_lines "input"
-    |> List.map Barcode.smallest_prefix
-    |> List.fold_left (fun acc s -> acc + String.length s) 0
-    |> Printf.printf "%d\n"
+  |> List.map Barcode.smallest_prefix
+  |> List.fold_left (fun acc s -> acc + String.length s) 0
+  |> Printf.printf "%d\n";
+
+  (* Part 2 *)
+  read_lines "input"
+  |> List.fold_left (fun acc s -> acc ^ s) ""
+  |> Barcode.smallest_prefix
+  |> String.length
+  |> Printf.printf "%d\n";
