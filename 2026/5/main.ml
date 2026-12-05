@@ -43,7 +43,7 @@ module Fancy_microwave = struct
       | '0'..'9' as c -> loop (i + 1) tokens c last_op
       | '*' -> loop (i + 1) tokens last_num Multiply
       | '/' -> loop (i + 1) tokens last_num Divide
-      | ' ' -> loop (i + 1) tokens last_num Divide
+      | ' ' -> loop (i + 1) tokens last_num last_op
       | '-' ->
           if starts_with str "->" i then loop (i + 2) tokens last_num (Replace last_num)
           else assert false
