@@ -6,7 +6,6 @@ module Fancy_microwave = struct
     | Replace of (int * int)
     | Octal
     | Backspace
-    | None
 
   let int_of_char char = String.of_char char |> int_of_string
   let number_of_char char = Number (int_of_char char)
