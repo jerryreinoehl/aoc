@@ -58,7 +58,8 @@ Here are a few more examples:
 However, the robot's actual program is much longer. Starting at a red waypoint,
 what distance would the program cause the robot to travel?
 
-Your puzzle answer was 3568. --- Part Two ---
+Your puzzle answer was 3568.
+--- Part Two ---
 
 Unfortunately, you've confirmed the Elves' suspicions: this program simply
 won't take the robot far enough.
